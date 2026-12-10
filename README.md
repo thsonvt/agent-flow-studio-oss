@@ -9,6 +9,10 @@ This is the after-7 p.m. contribution for 10 December 2026 (Singapore time). The
 - `tests/` contains the new tests. The store tests can run from the submission directory with `python3 -m unittest discover -s tests -p test_supabase_store.py`. The SDK and Studio integration tests require the baseline.
 - The hosted demonstration recorded 11 spans including three model calls and one `lookup_order` call. Both the database and Studio returned the same trace ID, `trace_d9b096d22d504e37bd7ca6b5dcfc1088`.
 
+## Run the submission check
+
+In a GitHub Actions job on an Ubuntu runner, add `- uses: thsonvt/agent-flow-studio-oss@main` under `steps`. The [composite action](action.yml) tests the Supabase store with simulated Data API responses. It requires only Python 3 and runs without credentials.
+
 ## Provenance and reproduction
 
 The [baseline](https://github.com/thsonvt/agent-flow-studio/tree/08e3bc093da661f063ffd084ea0f011693c8d96a) was published on 6 December. The [Supabase implementation](https://github.com/thsonvt/agent-flow-studio/commit/94874278d5bb14b46e4f64e419936b7b47b31737) was committed at 20:27 SGT on 10 December. The 20:35 OSS import also collected earlier work. This submission excludes those older framework and HubSpot features. Original commit dates remain in the source repository.

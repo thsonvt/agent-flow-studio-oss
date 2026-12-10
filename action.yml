@@ -1,0 +1,10 @@
+name: Test Supabase trace storage
+description: Run the Builder Day submission's standalone tests for storing and reading agent spans.
+runs:
+  using: composite
+  steps:
+    - name: Run Supabase store tests
+      shell: bash
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        python3 -E -B -S -m unittest -v tests/test_supabase_store.py
