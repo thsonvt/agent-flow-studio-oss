@@ -1,0 +1,15 @@
+241c
+    else { status('Loading run…'); poll(); }
+.
+232c
+      status([label, target.id.slice(-8), target.commit && target.commit.slice(0, 8)].filter(Boolean).join(' · '));
+.
+221c
+          throw new Error('Run source changed. Refreshing run history.');
+.
+178c
+    if (!response.ok) throw new Error('Could not read run history (HTTP ' + response.status + ').');
+.
+164a
+  if (studioConfig.traceBackend === 'supabase') $('run-store-label').textContent = 'Supabase runs';
+.

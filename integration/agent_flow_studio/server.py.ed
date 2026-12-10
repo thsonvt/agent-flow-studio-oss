@@ -1,0 +1,39 @@
+210c
+        try:
+            serve(project, args.port, trace_dir=args.trace_dir, trace_db=args.trace_db, supabase=args.supabase)
+        except (OSError, ValueError) as exc:
+            parser.exit(1, f"Could not start Studio: {exc}\n")
+.
+200a
+    history.add_argument("--supabase", action="store_true", help="Read run history from Supabase using server credentials")
+.
+197c
+    parser.add_argument("--export", type=Path, help="Save a workflow-only HTML snapshot (run history is live)")
+.
+157c
+                    if runs is not None and not supabase and report["changes"]:
+.
+109c
+                    self.reply(422, {"error": "Could not read run history. Check the trace store."})
+.
+99c
+                page = render_page(project, extra_workflows, token, local_traces=runs is not None,
+                                   trace_backend="supabase" if supabase else "local")
+                self.reply(200, page, "text/html")
+.
+62c
+    if supabase:
+        from .supabase_store import SupabaseStore
+        runs = SupabaseStore.from_env()
+    elif trace_db is not None:
+.
+59c
+def serve(project, port=8765, extra_workflows=None, *, source_roots=None, trace_dir=None, trace_db=None,
+          supabase=False):
+.
+36a
+              "traceBackend": trace_backend if token and local_traces else None,
+.
+18c
+def render_page(project, extra_workflows=None, token=None, *, local_traces=False, trace_backend="local"):
+.

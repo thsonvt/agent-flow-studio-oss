@@ -1,0 +1,6 @@
+371c
+      $('local-run-status').textContent = 'Checking run history…';
+.
+78c
+<label for="local-run-select" id="run-store-label">Local runs</label>
+.

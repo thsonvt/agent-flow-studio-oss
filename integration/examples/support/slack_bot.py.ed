@@ -1,0 +1,44 @@
+143c
+        path = Path(db).expanduser() if db else default_db
+.
+133a
+    default_db = Path(__file__).resolve().parents[2] / "traces.duckdb"
+    if args.supabase:
+        from agent_flow_studio.supabase_store import SupabaseStore
+        from agent_flow_studio.trace_db import TraceDB
+
+        try:
+            store = SupabaseStore.from_env()
+            sessions = TraceDB(args.session_db or os.getenv("AGENT_FLOW_TRACE_DB") or default_db)
+        except (OSError, ValueError) as exc:
+            parser.exit(1, f"Could not configure the trace or session store: {exc}\n")
+        asyncio.run(serve(store=store, session_store=sessions))
+        return
+.
+126a
+    if args.session_db and not args.supabase:
+        parser.error("--session-db requires --supabase.")
+.
+125a
+    storage.add_argument("--supabase", action="store_true", help="Write structural agent traces to Supabase")
+    parser.add_argument("--session-db", type=Path,
+                        help="Local conversation database for --supabase (default: existing traces.duckdb)")
+.
+112c
+    handler = message_handler(build_triage_routed_agents(), trace_dir, store=store, session_store=session_store)
+.
+106c
+async def serve(trace_dir=None, *, store=None, session_store=None):
+.
+94c
+                                              run_config=RunConfig(trace_include_sensitive_data=include_sensitive))
+.
+63,64c
+        raise ValueError("Choose a trace store or a JSON trace directory.")
+    if session_store is None:
+        session_store = store if store is not None else TraceDB(Path(trace_dir) / "sessions.duckdb")
+    include_sensitive = os.getenv("AGENT_FLOW_TRACE_SENSITIVE") == "1"
+.
+56c
+def message_handler(agent, trace_dir=None, *, store=None, session_store=None):
+.
